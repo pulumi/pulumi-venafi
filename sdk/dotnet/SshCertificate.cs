@@ -112,6 +112,7 @@ namespace Pulumi.Venafi
         /// requested certificate will be valid.
         /// </summary>
         [Output("principal")]
+        [Obsolete(@"This will be removed in the future. Use ""principals"" instead")]
         public Output<ImmutableArray<string>> Principal { get; private set; } = null!;
 
         /// <summary>

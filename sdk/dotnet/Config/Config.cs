@@ -146,6 +146,7 @@ namespace Pulumi.Venafi
         /// <summary>
         /// Password for WebSDK user. Example: password
         /// </summary>
+        [Obsolete(@", please use AccessToken instead")]
         public static string? TppPassword
         {
             get => _tppPassword.Get();
@@ -156,6 +157,7 @@ namespace Pulumi.Venafi
         /// <summary>
         /// WebSDK user for CyberArk Certificate Manager, Self-Hosted. Example: admin
         /// </summary>
+        [Obsolete(@", please use AccessToken instead")]
         public static string? TppUsername
         {
             get => _tppUsername.Get();
