@@ -41,20 +41,13 @@ certificate authority that will issue certificates. The zone is formed by combin
 Template API Alias (e.g. "Business App\Enterprise CIT").
 ### US tenants
 
-{{< chooser language "typescript,python,go,csharp,java,yaml,hcl" >}}
-{{% choosable language typescript %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: nodejs
-config:
-    venafi:apiKey:
-        value: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-    venafi:zone:
-        value: Business App\Enterprise CIT
-
+```bash
+pulumi config set --secret venafi:apiKey xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+pulumi config set venafi:zone 'Business App\Enterprise CIT'
 ```
 
+{{< chooser language "typescript,python,go,csharp,java,yaml,hcl" >}}
+{{% choosable language typescript %}}
 ```typescript
 import * as pulumi from "@pulumi/pulumi";
 import * as venafi from "@pulumi/venafi";
@@ -65,18 +58,6 @@ const webserver = new venafi.Certificate("webserver", {});
 
 {{% /choosable %}}
 {{% choosable language python %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: python
-config:
-    venafi:apiKey:
-        value: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-    venafi:zone:
-        value: Business App\Enterprise CIT
-
-```
-
 ```python
 import pulumi
 import pulumi_venafi as venafi
@@ -87,18 +68,6 @@ webserver = venafi.Certificate("webserver")
 
 {{% /choosable %}}
 {{% choosable language csharp %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: dotnet
-config:
-    venafi:apiKey:
-        value: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-    venafi:zone:
-        value: Business App\Enterprise CIT
-
-```
-
 ```csharp
 using System.Collections.Generic;
 using System.Linq;
@@ -116,18 +85,6 @@ return await Deployment.RunAsync(() =>
 
 {{% /choosable %}}
 {{% choosable language go %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: go
-config:
-    venafi:apiKey:
-        value: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-    venafi:zone:
-        value: Business App\Enterprise CIT
-
-```
-
 ```go
 package main
 
@@ -151,18 +108,6 @@ func main() {
 {{% /choosable %}}
 {{% choosable language yaml %}}
 ```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: yaml
-config:
-    venafi:apiKey:
-        value: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-    venafi:zone:
-        value: Business App\Enterprise CIT
-
-```
-
-```yaml
 resources:
   # Generate a key pair and request a certificate
   webserver:
@@ -171,18 +116,6 @@ resources:
 
 {{% /choosable %}}
 {{% choosable language java %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: java
-config:
-    venafi:apiKey:
-        value: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-    venafi:zone:
-        value: Business App\Enterprise CIT
-
-```
-
 ```java
 package generated_program;
 
@@ -233,22 +166,14 @@ resource "venafi_certificate" "webserver" {
 {{< /chooser >}}
 ### EU tenants
 
-{{< chooser language "typescript,python,go,csharp,java,yaml,hcl" >}}
-{{% choosable language typescript %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: nodejs
-config:
-    venafi:apiKey:
-        value: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-    venafi:url:
-        value: https://api.venafi.eu
-    venafi:zone:
-        value: Business App\Enterprise CIT
-
+```bash
+pulumi config set venafi:url https://api.venafi.eu
+pulumi config set --secret venafi:apiKey xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+pulumi config set venafi:zone 'Business App\Enterprise CIT'
 ```
 
+{{< chooser language "typescript,python,go,csharp,java,yaml,hcl" >}}
+{{% choosable language typescript %}}
 ```typescript
 import * as pulumi from "@pulumi/pulumi";
 import * as venafi from "@pulumi/venafi";
@@ -259,20 +184,6 @@ const webserver = new venafi.Certificate("webserver", {});
 
 {{% /choosable %}}
 {{% choosable language python %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: python
-config:
-    venafi:apiKey:
-        value: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-    venafi:url:
-        value: https://api.venafi.eu
-    venafi:zone:
-        value: Business App\Enterprise CIT
-
-```
-
 ```python
 import pulumi
 import pulumi_venafi as venafi
@@ -283,20 +194,6 @@ webserver = venafi.Certificate("webserver")
 
 {{% /choosable %}}
 {{% choosable language csharp %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: dotnet
-config:
-    venafi:apiKey:
-        value: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-    venafi:url:
-        value: https://api.venafi.eu
-    venafi:zone:
-        value: Business App\Enterprise CIT
-
-```
-
 ```csharp
 using System.Collections.Generic;
 using System.Linq;
@@ -314,20 +211,6 @@ return await Deployment.RunAsync(() =>
 
 {{% /choosable %}}
 {{% choosable language go %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: go
-config:
-    venafi:apiKey:
-        value: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-    venafi:url:
-        value: https://api.venafi.eu
-    venafi:zone:
-        value: Business App\Enterprise CIT
-
-```
-
 ```go
 package main
 
@@ -351,20 +234,6 @@ func main() {
 {{% /choosable %}}
 {{% choosable language yaml %}}
 ```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: yaml
-config:
-    venafi:apiKey:
-        value: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-    venafi:url:
-        value: https://api.venafi.eu
-    venafi:zone:
-        value: Business App\Enterprise CIT
-
-```
-
-```yaml
 resources:
   # Generate a key pair and request a certificate
   webserver:
@@ -373,20 +242,6 @@ resources:
 
 {{% /choosable %}}
 {{% choosable language java %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: java
-config:
-    venafi:apiKey:
-        value: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-    venafi:url:
-        value: https://api.venafi.eu
-    venafi:zone:
-        value: Business App\Enterprise CIT
-
-```
-
 ```java
 package generated_program;
 
@@ -437,22 +292,14 @@ resource "venafi_certificate" "webserver" {
 {{< /chooser >}}
 ### AU tenants
 
-{{< chooser language "typescript,python,go,csharp,java,yaml,hcl" >}}
-{{% choosable language typescript %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: nodejs
-config:
-    venafi:apiKey:
-        value: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-    venafi:url:
-        value: https://api.au.venafi.cloud
-    venafi:zone:
-        value: Business App\Enterprise CIT
-
+```bash
+pulumi config set venafi:url https://api.au.venafi.cloud
+pulumi config set --secret venafi:apiKey xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+pulumi config set venafi:zone 'Business App\Enterprise CIT'
 ```
 
+{{< chooser language "typescript,python,go,csharp,java,yaml,hcl" >}}
+{{% choosable language typescript %}}
 ```typescript
 import * as pulumi from "@pulumi/pulumi";
 import * as venafi from "@pulumi/venafi";
@@ -463,20 +310,6 @@ const webserver = new venafi.Certificate("webserver", {});
 
 {{% /choosable %}}
 {{% choosable language python %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: python
-config:
-    venafi:apiKey:
-        value: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-    venafi:url:
-        value: https://api.au.venafi.cloud
-    venafi:zone:
-        value: Business App\Enterprise CIT
-
-```
-
 ```python
 import pulumi
 import pulumi_venafi as venafi
@@ -487,20 +320,6 @@ webserver = venafi.Certificate("webserver")
 
 {{% /choosable %}}
 {{% choosable language csharp %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: dotnet
-config:
-    venafi:apiKey:
-        value: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-    venafi:url:
-        value: https://api.au.venafi.cloud
-    venafi:zone:
-        value: Business App\Enterprise CIT
-
-```
-
 ```csharp
 using System.Collections.Generic;
 using System.Linq;
@@ -518,20 +337,6 @@ return await Deployment.RunAsync(() =>
 
 {{% /choosable %}}
 {{% choosable language go %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: go
-config:
-    venafi:apiKey:
-        value: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-    venafi:url:
-        value: https://api.au.venafi.cloud
-    venafi:zone:
-        value: Business App\Enterprise CIT
-
-```
-
 ```go
 package main
 
@@ -555,20 +360,6 @@ func main() {
 {{% /choosable %}}
 {{% choosable language yaml %}}
 ```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: yaml
-config:
-    venafi:apiKey:
-        value: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-    venafi:url:
-        value: https://api.au.venafi.cloud
-    venafi:zone:
-        value: Business App\Enterprise CIT
-
-```
-
-```yaml
 resources:
   # Generate a key pair and request a certificate
   webserver:
@@ -577,20 +368,6 @@ resources:
 
 {{% /choosable %}}
 {{% choosable language java %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: java
-config:
-    venafi:apiKey:
-        value: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-    venafi:url:
-        value: https://api.au.venafi.cloud
-    venafi:zone:
-        value: Business App\Enterprise CIT
-
-```
-
 ```java
 package generated_program;
 
@@ -641,22 +418,14 @@ resource "venafi_certificate" "webserver" {
 {{< /chooser >}}
 ### UK tenants
 
-{{< chooser language "typescript,python,go,csharp,java,yaml,hcl" >}}
-{{% choosable language typescript %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: nodejs
-config:
-    venafi:apiKey:
-        value: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-    venafi:url:
-        value: https://api.uk.venafi.cloud
-    venafi:zone:
-        value: Business App\Enterprise CIT
-
+```bash
+pulumi config set venafi:url https://api.uk.venafi.cloud
+pulumi config set --secret venafi:apiKey xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+pulumi config set venafi:zone 'Business App\Enterprise CIT'
 ```
 
+{{< chooser language "typescript,python,go,csharp,java,yaml,hcl" >}}
+{{% choosable language typescript %}}
 ```typescript
 import * as pulumi from "@pulumi/pulumi";
 import * as venafi from "@pulumi/venafi";
@@ -667,20 +436,6 @@ const webserver = new venafi.Certificate("webserver", {});
 
 {{% /choosable %}}
 {{% choosable language python %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: python
-config:
-    venafi:apiKey:
-        value: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-    venafi:url:
-        value: https://api.uk.venafi.cloud
-    venafi:zone:
-        value: Business App\Enterprise CIT
-
-```
-
 ```python
 import pulumi
 import pulumi_venafi as venafi
@@ -691,20 +446,6 @@ webserver = venafi.Certificate("webserver")
 
 {{% /choosable %}}
 {{% choosable language csharp %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: dotnet
-config:
-    venafi:apiKey:
-        value: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-    venafi:url:
-        value: https://api.uk.venafi.cloud
-    venafi:zone:
-        value: Business App\Enterprise CIT
-
-```
-
 ```csharp
 using System.Collections.Generic;
 using System.Linq;
@@ -722,20 +463,6 @@ return await Deployment.RunAsync(() =>
 
 {{% /choosable %}}
 {{% choosable language go %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: go
-config:
-    venafi:apiKey:
-        value: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-    venafi:url:
-        value: https://api.uk.venafi.cloud
-    venafi:zone:
-        value: Business App\Enterprise CIT
-
-```
-
 ```go
 package main
 
@@ -759,20 +486,6 @@ func main() {
 {{% /choosable %}}
 {{% choosable language yaml %}}
 ```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: yaml
-config:
-    venafi:apiKey:
-        value: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-    venafi:url:
-        value: https://api.uk.venafi.cloud
-    venafi:zone:
-        value: Business App\Enterprise CIT
-
-```
-
-```yaml
 resources:
   # Generate a key pair and request a certificate
   webserver:
@@ -781,20 +494,6 @@ resources:
 
 {{% /choosable %}}
 {{% choosable language java %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: java
-config:
-    venafi:apiKey:
-        value: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-    venafi:url:
-        value: https://api.uk.venafi.cloud
-    venafi:zone:
-        value: Business App\Enterprise CIT
-
-```
-
 ```java
 package generated_program;
 
@@ -845,22 +544,14 @@ resource "venafi_certificate" "webserver" {
 {{< /chooser >}}
 ### SG tenants
 
-{{< chooser language "typescript,python,go,csharp,java,yaml,hcl" >}}
-{{% choosable language typescript %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: nodejs
-config:
-    venafi:apiKey:
-        value: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-    venafi:url:
-        value: https://api.sg.venafi.cloud
-    venafi:zone:
-        value: Business App\Enterprise CIT
-
+```bash
+pulumi config set venafi:url https://api.sg.venafi.cloud
+pulumi config set --secret venafi:apiKey xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+pulumi config set venafi:zone 'Business App\Enterprise CIT'
 ```
 
+{{< chooser language "typescript,python,go,csharp,java,yaml,hcl" >}}
+{{% choosable language typescript %}}
 ```typescript
 import * as pulumi from "@pulumi/pulumi";
 import * as venafi from "@pulumi/venafi";
@@ -871,20 +562,6 @@ const webserver = new venafi.Certificate("webserver", {});
 
 {{% /choosable %}}
 {{% choosable language python %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: python
-config:
-    venafi:apiKey:
-        value: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-    venafi:url:
-        value: https://api.sg.venafi.cloud
-    venafi:zone:
-        value: Business App\Enterprise CIT
-
-```
-
 ```python
 import pulumi
 import pulumi_venafi as venafi
@@ -895,20 +572,6 @@ webserver = venafi.Certificate("webserver")
 
 {{% /choosable %}}
 {{% choosable language csharp %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: dotnet
-config:
-    venafi:apiKey:
-        value: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-    venafi:url:
-        value: https://api.sg.venafi.cloud
-    venafi:zone:
-        value: Business App\Enterprise CIT
-
-```
-
 ```csharp
 using System.Collections.Generic;
 using System.Linq;
@@ -926,20 +589,6 @@ return await Deployment.RunAsync(() =>
 
 {{% /choosable %}}
 {{% choosable language go %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: go
-config:
-    venafi:apiKey:
-        value: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-    venafi:url:
-        value: https://api.sg.venafi.cloud
-    venafi:zone:
-        value: Business App\Enterprise CIT
-
-```
-
 ```go
 package main
 
@@ -963,20 +612,6 @@ func main() {
 {{% /choosable %}}
 {{% choosable language yaml %}}
 ```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: yaml
-config:
-    venafi:apiKey:
-        value: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-    venafi:url:
-        value: https://api.sg.venafi.cloud
-    venafi:zone:
-        value: Business App\Enterprise CIT
-
-```
-
-```yaml
 resources:
   # Generate a key pair and request a certificate
   webserver:
@@ -985,20 +620,6 @@ resources:
 
 {{% /choosable %}}
 {{% choosable language java %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: java
-config:
-    venafi:apiKey:
-        value: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-    venafi:url:
-        value: https://api.sg.venafi.cloud
-    venafi:zone:
-        value: Business App\Enterprise CIT
-
-```
-
 ```java
 package generated_program;
 
@@ -1049,22 +670,14 @@ resource "venafi_certificate" "webserver" {
 {{< /chooser >}}
 ### CA tenants
 
-{{< chooser language "typescript,python,go,csharp,java,yaml,hcl" >}}
-{{% choosable language typescript %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: nodejs
-config:
-    venafi:apiKey:
-        value: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-    venafi:url:
-        value: https://api.ca.venafi.cloud
-    venafi:zone:
-        value: Business App\Enterprise CIT
-
+```bash
+pulumi config set venafi:url https://api.ca.venafi.cloud
+pulumi config set --secret venafi:apiKey xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+pulumi config set venafi:zone 'Business App\Enterprise CIT'
 ```
 
+{{< chooser language "typescript,python,go,csharp,java,yaml,hcl" >}}
+{{% choosable language typescript %}}
 ```typescript
 import * as pulumi from "@pulumi/pulumi";
 import * as venafi from "@pulumi/venafi";
@@ -1075,20 +688,6 @@ const webserver = new venafi.Certificate("webserver", {});
 
 {{% /choosable %}}
 {{% choosable language python %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: python
-config:
-    venafi:apiKey:
-        value: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-    venafi:url:
-        value: https://api.ca.venafi.cloud
-    venafi:zone:
-        value: Business App\Enterprise CIT
-
-```
-
 ```python
 import pulumi
 import pulumi_venafi as venafi
@@ -1099,20 +698,6 @@ webserver = venafi.Certificate("webserver")
 
 {{% /choosable %}}
 {{% choosable language csharp %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: dotnet
-config:
-    venafi:apiKey:
-        value: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-    venafi:url:
-        value: https://api.ca.venafi.cloud
-    venafi:zone:
-        value: Business App\Enterprise CIT
-
-```
-
 ```csharp
 using System.Collections.Generic;
 using System.Linq;
@@ -1130,20 +715,6 @@ return await Deployment.RunAsync(() =>
 
 {{% /choosable %}}
 {{% choosable language go %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: go
-config:
-    venafi:apiKey:
-        value: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-    venafi:url:
-        value: https://api.ca.venafi.cloud
-    venafi:zone:
-        value: Business App\Enterprise CIT
-
-```
-
 ```go
 package main
 
@@ -1167,20 +738,6 @@ func main() {
 {{% /choosable %}}
 {{% choosable language yaml %}}
 ```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: yaml
-config:
-    venafi:apiKey:
-        value: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-    venafi:url:
-        value: https://api.ca.venafi.cloud
-    venafi:zone:
-        value: Business App\Enterprise CIT
-
-```
-
-```yaml
 resources:
   # Generate a key pair and request a certificate
   webserver:
@@ -1189,20 +746,6 @@ resources:
 
 {{% /choosable %}}
 {{% choosable language java %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: java
-config:
-    venafi:apiKey:
-        value: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-    venafi:url:
-        value: https://api.ca.venafi.cloud
-    venafi:zone:
-        value: Business App\Enterprise CIT
-
-```
-
 ```java
 package generated_program;
 
@@ -1264,24 +807,15 @@ Obtain the required `accessToken` for CyberArk Certificate Manager, Self-Hosted 
 CyberArk Certificate Manager, Self-Hosted Platform's Authorize REST API method. The *configuration:manage* scope is required to set certificate policy using the
 `venafi.Policy` resource.
 
-{{< chooser language "typescript,python,go,csharp,java,yaml,hcl" >}}
-{{% choosable language typescript %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: nodejs
-config:
-    venafi:accessToken:
-        value: p0WTt3sDPbzm2BDIkoJROQ==
-    venafi:trustBundle:
-        value: 'TODO: "${file("/opt/venafi/bundle.pem")}"'
-    venafi:url:
-        value: https://tpp.venafi.example
-    venafi:zone:
-        value: DevOps\Terraform
-
+```bash
+pulumi config set venafi:url https://tpp.venafi.example
+pulumi config set venafi:trustBundle <value>
+pulumi config set --secret venafi:accessToken p0WTt3sDPbzm2BDIkoJROQ==
+pulumi config set venafi:zone 'DevOps\Pulumi'
 ```
 
+{{< chooser language "typescript,python,go,csharp,java,yaml,hcl" >}}
+{{% choosable language typescript %}}
 ```typescript
 import * as pulumi from "@pulumi/pulumi";
 import * as venafi from "@pulumi/venafi";
@@ -1292,22 +826,6 @@ const webserver = new venafi.Certificate("webserver", {});
 
 {{% /choosable %}}
 {{% choosable language python %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: python
-config:
-    venafi:accessToken:
-        value: p0WTt3sDPbzm2BDIkoJROQ==
-    venafi:trustBundle:
-        value: 'TODO: "${file("/opt/venafi/bundle.pem")}"'
-    venafi:url:
-        value: https://tpp.venafi.example
-    venafi:zone:
-        value: DevOps\Terraform
-
-```
-
 ```python
 import pulumi
 import pulumi_venafi as venafi
@@ -1318,22 +836,6 @@ webserver = venafi.Certificate("webserver")
 
 {{% /choosable %}}
 {{% choosable language csharp %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: dotnet
-config:
-    venafi:accessToken:
-        value: p0WTt3sDPbzm2BDIkoJROQ==
-    venafi:trustBundle:
-        value: 'TODO: "${file("/opt/venafi/bundle.pem")}"'
-    venafi:url:
-        value: https://tpp.venafi.example
-    venafi:zone:
-        value: DevOps\Terraform
-
-```
-
 ```csharp
 using System.Collections.Generic;
 using System.Linq;
@@ -1351,22 +853,6 @@ return await Deployment.RunAsync(() =>
 
 {{% /choosable %}}
 {{% choosable language go %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: go
-config:
-    venafi:accessToken:
-        value: p0WTt3sDPbzm2BDIkoJROQ==
-    venafi:trustBundle:
-        value: 'TODO: "${file("/opt/venafi/bundle.pem")}"'
-    venafi:url:
-        value: https://tpp.venafi.example
-    venafi:zone:
-        value: DevOps\Terraform
-
-```
-
 ```go
 package main
 
@@ -1390,22 +876,6 @@ func main() {
 {{% /choosable %}}
 {{% choosable language yaml %}}
 ```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: yaml
-config:
-    venafi:accessToken:
-        value: p0WTt3sDPbzm2BDIkoJROQ==
-    venafi:trustBundle:
-        value: 'TODO: "${file("/opt/venafi/bundle.pem")}"'
-    venafi:url:
-        value: https://tpp.venafi.example
-    venafi:zone:
-        value: DevOps\Terraform
-
-```
-
-```yaml
 resources:
   # Generate a key pair and request a certificate
   webserver:
@@ -1414,22 +884,6 @@ resources:
 
 {{% /choosable %}}
 {{% choosable language java %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: java
-config:
-    venafi:accessToken:
-        value: p0WTt3sDPbzm2BDIkoJROQ==
-    venafi:trustBundle:
-        value: 'TODO: "${file("/opt/venafi/bundle.pem")}"'
-    venafi:url:
-        value: https://tpp.venafi.example
-    venafi:zone:
-        value: DevOps\Terraform
-
-```
-
 ```java
 package generated_program;
 
@@ -1480,28 +934,17 @@ resource "venafi_certificate" "webserver" {
 {{< /chooser >}}
 ## Example Usage for Palo Alto Networks Next-Gen Trust Security (NGTS)
 
-{{< chooser language "typescript,python,go,csharp,java,yaml,hcl" >}}
-{{% choosable language typescript %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: nodejs
-config:
-    venafi:clientId:
-        value: your-service-account@panserviceaccount.com
-    venafi:clientSecret:
-        value: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-    venafi:tokenUrl:
-        value: https://auth.apps.paloaltonetworks.com/auth/v1/oauth2/access_token
-    venafi:tsgId:
-        value: "1234567890"
-    venafi:url:
-        value: https://api.strata.paloaltonetworks.com/ngts
-    venafi:zone:
-        value: Built-In CA Open Policy
-
+```bash
+pulumi config set venafi:url https://api.strata.paloaltonetworks.com/ngts
+pulumi config set venafi:clientId your-service-account@panserviceaccount.com
+pulumi config set --secret venafi:clientSecret xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+pulumi config set --secret venafi:tokenUrl https://auth.apps.paloaltonetworks.com/auth/v1/oauth2/access_token
+pulumi config set venafi:tsgId 1234567890
+pulumi config set venafi:zone 'Built-In CA Open Policy'
 ```
 
+{{< chooser language "typescript,python,go,csharp,java,yaml,hcl" >}}
+{{% choosable language typescript %}}
 ```typescript
 import * as pulumi from "@pulumi/pulumi";
 import * as venafi from "@pulumi/venafi";
@@ -1512,26 +955,6 @@ const webserver = new venafi.Certificate("webserver", {});
 
 {{% /choosable %}}
 {{% choosable language python %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: python
-config:
-    venafi:clientId:
-        value: your-service-account@panserviceaccount.com
-    venafi:clientSecret:
-        value: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-    venafi:tokenUrl:
-        value: https://auth.apps.paloaltonetworks.com/auth/v1/oauth2/access_token
-    venafi:tsgId:
-        value: "1234567890"
-    venafi:url:
-        value: https://api.strata.paloaltonetworks.com/ngts
-    venafi:zone:
-        value: Built-In CA Open Policy
-
-```
-
 ```python
 import pulumi
 import pulumi_venafi as venafi
@@ -1542,26 +965,6 @@ webserver = venafi.Certificate("webserver")
 
 {{% /choosable %}}
 {{% choosable language csharp %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: dotnet
-config:
-    venafi:clientId:
-        value: your-service-account@panserviceaccount.com
-    venafi:clientSecret:
-        value: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-    venafi:tokenUrl:
-        value: https://auth.apps.paloaltonetworks.com/auth/v1/oauth2/access_token
-    venafi:tsgId:
-        value: "1234567890"
-    venafi:url:
-        value: https://api.strata.paloaltonetworks.com/ngts
-    venafi:zone:
-        value: Built-In CA Open Policy
-
-```
-
 ```csharp
 using System.Collections.Generic;
 using System.Linq;
@@ -1579,26 +982,6 @@ return await Deployment.RunAsync(() =>
 
 {{% /choosable %}}
 {{% choosable language go %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: go
-config:
-    venafi:clientId:
-        value: your-service-account@panserviceaccount.com
-    venafi:clientSecret:
-        value: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-    venafi:tokenUrl:
-        value: https://auth.apps.paloaltonetworks.com/auth/v1/oauth2/access_token
-    venafi:tsgId:
-        value: "1234567890"
-    venafi:url:
-        value: https://api.strata.paloaltonetworks.com/ngts
-    venafi:zone:
-        value: Built-In CA Open Policy
-
-```
-
 ```go
 package main
 
@@ -1622,26 +1005,6 @@ func main() {
 {{% /choosable %}}
 {{% choosable language yaml %}}
 ```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: yaml
-config:
-    venafi:clientId:
-        value: your-service-account@panserviceaccount.com
-    venafi:clientSecret:
-        value: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-    venafi:tokenUrl:
-        value: https://auth.apps.paloaltonetworks.com/auth/v1/oauth2/access_token
-    venafi:tsgId:
-        value: "1234567890"
-    venafi:url:
-        value: https://api.strata.paloaltonetworks.com/ngts
-    venafi:zone:
-        value: Built-In CA Open Policy
-
-```
-
-```yaml
 resources:
   # Generate a key pair and request a certificate
   webserver:
@@ -1650,26 +1013,6 @@ resources:
 
 {{% /choosable %}}
 {{% choosable language java %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: java
-config:
-    venafi:clientId:
-        value: your-service-account@panserviceaccount.com
-    venafi:clientSecret:
-        value: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-    venafi:tokenUrl:
-        value: https://auth.apps.paloaltonetworks.com/auth/v1/oauth2/access_token
-    venafi:tsgId:
-        value: "1234567890"
-    venafi:url:
-        value: https://api.strata.paloaltonetworks.com/ngts
-    venafi:zone:
-        value: Built-In CA Open Policy
-
-```
-
 ```java
 package generated_program;
 

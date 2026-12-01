@@ -76,12 +76,14 @@ namespace Pulumi.Venafi
         /// Password for WebSDK user. Example: password
         /// </summary>
         [Output("tppPassword")]
+        [Obsolete(@", please use AccessToken instead")]
         public Output<string?> TppPassword { get; private set; } = null!;
 
         /// <summary>
         /// WebSDK user for CyberArk Certificate Manager, Self-Hosted. Example: admin
         /// </summary>
         [Output("tppUsername")]
+        [Obsolete(@", please use AccessToken instead")]
         public Output<string?> TppUsername { get; private set; } = null!;
 
         /// <summary>
@@ -303,6 +305,7 @@ namespace Pulumi.Venafi
         /// WebSDK user for CyberArk Certificate Manager, Self-Hosted. Example: admin
         /// </summary>
         [Input("tppUsername")]
+        [Obsolete(@", please use AccessToken instead")]
         public Input<string>? TppUsername { get; set; }
 
         /// <summary>
