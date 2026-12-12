@@ -13,7 +13,7 @@ namespace Pulumi.Venafi
     {
         /// <summary>
         /// Use this data source to get the `ID` of a cloud keystore in CyberArk Certificate Manager, SaaS, referenced by its name and parent
-        /// cloud provider ID. You can use `venafi.getCloudProvider` data source to obtain the ID of the parent cloud provider.
+        /// cloud provider ID. You can use `venafi.CloudProvider` data source to obtain the ID of the parent cloud provider.
         /// 
         /// ## Example Usage
         /// 
@@ -47,7 +47,7 @@ namespace Pulumi.Venafi
 
         /// <summary>
         /// Use this data source to get the `ID` of a cloud keystore in CyberArk Certificate Manager, SaaS, referenced by its name and parent
-        /// cloud provider ID. You can use `venafi.getCloudProvider` data source to obtain the ID of the parent cloud provider.
+        /// cloud provider ID. You can use `venafi.CloudProvider` data source to obtain the ID of the parent cloud provider.
         /// 
         /// ## Example Usage
         /// 
@@ -81,7 +81,7 @@ namespace Pulumi.Venafi
 
         /// <summary>
         /// Use this data source to get the `ID` of a cloud keystore in CyberArk Certificate Manager, SaaS, referenced by its name and parent
-        /// cloud provider ID. You can use `venafi.getCloudProvider` data source to obtain the ID of the parent cloud provider.
+        /// cloud provider ID. You can use `venafi.CloudProvider` data source to obtain the ID of the parent cloud provider.
         /// 
         /// ## Example Usage
         /// 

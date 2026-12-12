@@ -10,10 +10,25 @@ export type Certificate = import("./certificate").Certificate;
 export const Certificate: typeof import("./certificate").Certificate = null as any;
 utilities.lazyLoad(exports, ["Certificate"], () => require("./certificate"));
 
+export { CloudKeystoreArgs, CloudKeystoreState } from "./cloudKeystore";
+export type CloudKeystore = import("./cloudKeystore").CloudKeystore;
+export const CloudKeystore: typeof import("./cloudKeystore").CloudKeystore = null as any;
+utilities.lazyLoad(exports, ["CloudKeystore"], () => require("./cloudKeystore"));
+
 export { CloudKeystoreInstallationArgs, CloudKeystoreInstallationState } from "./cloudKeystoreInstallation";
 export type CloudKeystoreInstallation = import("./cloudKeystoreInstallation").CloudKeystoreInstallation;
 export const CloudKeystoreInstallation: typeof import("./cloudKeystoreInstallation").CloudKeystoreInstallation = null as any;
 utilities.lazyLoad(exports, ["CloudKeystoreInstallation"], () => require("./cloudKeystoreInstallation"));
+
+export { CloudProviderArgs, CloudProviderState } from "./cloudProvider";
+export type CloudProvider = import("./cloudProvider").CloudProvider;
+export const CloudProvider: typeof import("./cloudProvider").CloudProvider = null as any;
+utilities.lazyLoad(exports, ["CloudProvider"], () => require("./cloudProvider"));
+
+export { CloudProviderValidationArgs, CloudProviderValidationState } from "./cloudProviderValidation";
+export type CloudProviderValidation = import("./cloudProviderValidation").CloudProviderValidation;
+export const CloudProviderValidation: typeof import("./cloudProviderValidation").CloudProviderValidation = null as any;
+utilities.lazyLoad(exports, ["CloudProviderValidation"], () => require("./cloudProviderValidation"));
 
 export { GetCloudKeystoreArgs, GetCloudKeystoreResult, GetCloudKeystoreOutputArgs } from "./getCloudKeystore";
 export const getCloudKeystore: typeof import("./getCloudKeystore").getCloudKeystore = null as any;
@@ -46,9 +61,11 @@ utilities.lazyLoad(exports, ["SshConfig"], () => require("./sshConfig"));
 
 // Export sub-modules:
 import * as config from "./config";
+import * as types from "./types";
 
 export {
     config,
+    types,
 };
 
 const _module = {
@@ -57,8 +74,14 @@ const _module = {
         switch (type) {
             case "venafi:index/certificate:Certificate":
                 return new Certificate(name, <any>undefined, { urn })
+            case "venafi:index/cloudKeystore:CloudKeystore":
+                return new CloudKeystore(name, <any>undefined, { urn })
             case "venafi:index/cloudKeystoreInstallation:CloudKeystoreInstallation":
                 return new CloudKeystoreInstallation(name, <any>undefined, { urn })
+            case "venafi:index/cloudProvider:CloudProvider":
+                return new CloudProvider(name, <any>undefined, { urn })
+            case "venafi:index/cloudProviderValidation:CloudProviderValidation":
+                return new CloudProviderValidation(name, <any>undefined, { urn })
             case "venafi:index/policy:Policy":
                 return new Policy(name, <any>undefined, { urn })
             case "venafi:index/sshCertificate:SshCertificate":
@@ -71,7 +94,10 @@ const _module = {
     },
 };
 pulumi.runtime.registerResourceModule("venafi", "index/certificate", _module)
+pulumi.runtime.registerResourceModule("venafi", "index/cloudKeystore", _module)
 pulumi.runtime.registerResourceModule("venafi", "index/cloudKeystoreInstallation", _module)
+pulumi.runtime.registerResourceModule("venafi", "index/cloudProvider", _module)
+pulumi.runtime.registerResourceModule("venafi", "index/cloudProviderValidation", _module)
 pulumi.runtime.registerResourceModule("venafi", "index/policy", _module)
 pulumi.runtime.registerResourceModule("venafi", "index/sshCertificate", _module)
 pulumi.runtime.registerResourceModule("venafi", "index/sshConfig", _module)

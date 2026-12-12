@@ -12,7 +12,7 @@ import (
 )
 
 // Use this data source to get the `ID` of a cloud keystore in CyberArk Certificate Manager, SaaS, referenced by its name and parent
-// cloud provider ID. You can use `getCloudProvider` data source to obtain the ID of the parent cloud provider.
+// cloud provider ID. You can use `CloudProvider` data source to obtain the ID of the parent cloud provider.
 //
 // ## Example Usage
 //
@@ -29,7 +29,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			// Find a cloud keystore with a static cloud provider id
-//			_, err := venafi.GetCloudKeystore(ctx, &venafi.GetCloudKeystoreArgs{
+//			_, err := venafi.GetCloudKeystore(ctx, &venafi.LookupCloudKeystoreArgs{
 //				CloudProviderId: "e48897d0-2762-11ef-8fab-79ac590dd358",
 //				Name:            "Cloud Keystore Example",
 //			}, nil)
@@ -37,7 +37,7 @@ import (
 //				return err
 //			}
 //			// Find a cloud keystore by using venafi_cloud_provider function as input
-//			_, err = venafi.GetCloudKeystore(ctx, &venafi.GetCloudKeystoreArgs{
+//			_, err = venafi.GetCloudKeystore(ctx, &venafi.LookupCloudKeystoreArgs{
 //				CloudProviderId: cpExample.Id,
 //				Name:            "Cloud Keystore example",
 //			}, nil)
@@ -49,9 +49,9 @@ import (
 //	}
 //
 // ```
-func GetCloudKeystore(ctx *pulumi.Context, args *GetCloudKeystoreArgs, opts ...pulumi.InvokeOption) (*GetCloudKeystoreResult, error) {
+func LookupCloudKeystore(ctx *pulumi.Context, args *LookupCloudKeystoreArgs, opts ...pulumi.InvokeOption) (*LookupCloudKeystoreResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
-	var rv GetCloudKeystoreResult
+	var rv LookupCloudKeystoreResult
 	err := ctx.Invoke("venafi:index/getCloudKeystore:getCloudKeystore", args, &rv, opts...)
 	if err != nil {
 		return nil, err
@@ -60,7 +60,7 @@ func GetCloudKeystore(ctx *pulumi.Context, args *GetCloudKeystoreArgs, opts ...p
 }
 
 // A collection of arguments for invoking getCloudKeystore.
-type GetCloudKeystoreArgs struct {
+type LookupCloudKeystoreArgs struct {
 	// ID of the cloud provider whom the cloud keystore to look up belongs to.
 	CloudProviderId string `pulumi:"cloudProviderId"`
 	// Name of the cloud keystore to look up.
@@ -68,7 +68,7 @@ type GetCloudKeystoreArgs struct {
 }
 
 // A collection of values returned by getCloudKeystore.
-type GetCloudKeystoreResult struct {
+type LookupCloudKeystoreResult struct {
 	CloudProviderId string `pulumi:"cloudProviderId"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
@@ -79,61 +79,61 @@ type GetCloudKeystoreResult struct {
 	Type string `pulumi:"type"`
 }
 
-func GetCloudKeystoreOutput(ctx *pulumi.Context, args GetCloudKeystoreOutputArgs, opts ...pulumi.InvokeOption) GetCloudKeystoreResultOutput {
+func LookupCloudKeystoreOutput(ctx *pulumi.Context, args LookupCloudKeystoreOutputArgs, opts ...pulumi.InvokeOption) LookupCloudKeystoreResultOutput {
 	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-	return ctx.InvokeOutput("venafi:index/getCloudKeystore:getCloudKeystore", args, GetCloudKeystoreResultOutput{}, options).(GetCloudKeystoreResultOutput)
+	return ctx.InvokeOutput("venafi:index/getCloudKeystore:getCloudKeystore", args, LookupCloudKeystoreResultOutput{}, options).(LookupCloudKeystoreResultOutput)
 }
 
 // A collection of arguments for invoking getCloudKeystore.
-type GetCloudKeystoreOutputArgs struct {
+type LookupCloudKeystoreOutputArgs struct {
 	// ID of the cloud provider whom the cloud keystore to look up belongs to.
 	CloudProviderId pulumi.StringInput `pulumi:"cloudProviderId"`
 	// Name of the cloud keystore to look up.
 	Name pulumi.StringInput `pulumi:"name"`
 }
 
-func (GetCloudKeystoreOutputArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetCloudKeystoreArgs)(nil)).Elem()
+func (LookupCloudKeystoreOutputArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*LookupCloudKeystoreArgs)(nil)).Elem()
 }
 
 // A collection of values returned by getCloudKeystore.
-type GetCloudKeystoreResultOutput struct{ *pulumi.OutputState }
+type LookupCloudKeystoreResultOutput struct{ *pulumi.OutputState }
 
-func (GetCloudKeystoreResultOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetCloudKeystoreResult)(nil)).Elem()
+func (LookupCloudKeystoreResultOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*LookupCloudKeystoreResult)(nil)).Elem()
 }
 
-func (o GetCloudKeystoreResultOutput) ToGetCloudKeystoreResultOutput() GetCloudKeystoreResultOutput {
+func (o LookupCloudKeystoreResultOutput) ToLookupCloudKeystoreResultOutput() LookupCloudKeystoreResultOutput {
 	return o
 }
 
-func (o GetCloudKeystoreResultOutput) ToGetCloudKeystoreResultOutputWithContext(ctx context.Context) GetCloudKeystoreResultOutput {
+func (o LookupCloudKeystoreResultOutput) ToLookupCloudKeystoreResultOutputWithContext(ctx context.Context) LookupCloudKeystoreResultOutput {
 	return o
 }
 
-func (o GetCloudKeystoreResultOutput) CloudProviderId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetCloudKeystoreResult) string { return v.CloudProviderId }).(pulumi.StringOutput)
+func (o LookupCloudKeystoreResultOutput) CloudProviderId() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupCloudKeystoreResult) string { return v.CloudProviderId }).(pulumi.StringOutput)
 }
 
 // The provider-assigned unique ID for this managed resource.
-func (o GetCloudKeystoreResultOutput) Id() pulumi.StringOutput {
-	return o.ApplyT(func(v GetCloudKeystoreResult) string { return v.Id }).(pulumi.StringOutput)
+func (o LookupCloudKeystoreResultOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupCloudKeystoreResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
 // Number of machine identities provisioned to the cloud keystore.
-func (o GetCloudKeystoreResultOutput) MachineIdentitiesCount() pulumi.IntOutput {
-	return o.ApplyT(func(v GetCloudKeystoreResult) int { return v.MachineIdentitiesCount }).(pulumi.IntOutput)
+func (o LookupCloudKeystoreResultOutput) MachineIdentitiesCount() pulumi.IntOutput {
+	return o.ApplyT(func(v LookupCloudKeystoreResult) int { return v.MachineIdentitiesCount }).(pulumi.IntOutput)
 }
 
-func (o GetCloudKeystoreResultOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v GetCloudKeystoreResult) string { return v.Name }).(pulumi.StringOutput)
+func (o LookupCloudKeystoreResultOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupCloudKeystoreResult) string { return v.Name }).(pulumi.StringOutput)
 }
 
 // The cloud keystore type. Either `ACM`, `AKV` or `GCM`.
-func (o GetCloudKeystoreResultOutput) Type() pulumi.StringOutput {
-	return o.ApplyT(func(v GetCloudKeystoreResult) string { return v.Type }).(pulumi.StringOutput)
+func (o LookupCloudKeystoreResultOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupCloudKeystoreResult) string { return v.Type }).(pulumi.StringOutput)
 }
 
 func init() {
-	pulumi.RegisterOutputType(GetCloudKeystoreResultOutput{})
+	pulumi.RegisterOutputType(LookupCloudKeystoreResultOutput{})
 }

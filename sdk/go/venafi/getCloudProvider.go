@@ -28,7 +28,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			// Find a cloud provider
-//			_, err := venafi.GetCloudProvider(ctx, &venafi.GetCloudProviderArgs{
+//			_, err := venafi.GetCloudProvider(ctx, &venafi.LookupCloudProviderArgs{
 //				Name: "Cloud Provider Example",
 //			}, nil)
 //			if err != nil {
@@ -39,9 +39,9 @@ import (
 //	}
 //
 // ```
-func GetCloudProvider(ctx *pulumi.Context, args *GetCloudProviderArgs, opts ...pulumi.InvokeOption) (*GetCloudProviderResult, error) {
+func LookupCloudProvider(ctx *pulumi.Context, args *LookupCloudProviderArgs, opts ...pulumi.InvokeOption) (*LookupCloudProviderResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
-	var rv GetCloudProviderResult
+	var rv LookupCloudProviderResult
 	err := ctx.Invoke("venafi:index/getCloudProvider:getCloudProvider", args, &rv, opts...)
 	if err != nil {
 		return nil, err
@@ -50,13 +50,13 @@ func GetCloudProvider(ctx *pulumi.Context, args *GetCloudProviderArgs, opts ...p
 }
 
 // A collection of arguments for invoking getCloudProvider.
-type GetCloudProviderArgs struct {
+type LookupCloudProviderArgs struct {
 	// Name of the Cloud Provider to look up.
 	Name string `pulumi:"name"`
 }
 
 // A collection of values returned by getCloudProvider.
-type GetCloudProviderResult struct {
+type LookupCloudProviderResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
 	// Number of Cloud Keystores configured with the Cloud Provider
@@ -70,65 +70,65 @@ type GetCloudProviderResult struct {
 	Type string `pulumi:"type"`
 }
 
-func GetCloudProviderOutput(ctx *pulumi.Context, args GetCloudProviderOutputArgs, opts ...pulumi.InvokeOption) GetCloudProviderResultOutput {
+func LookupCloudProviderOutput(ctx *pulumi.Context, args LookupCloudProviderOutputArgs, opts ...pulumi.InvokeOption) LookupCloudProviderResultOutput {
 	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-	return ctx.InvokeOutput("venafi:index/getCloudProvider:getCloudProvider", args, GetCloudProviderResultOutput{}, options).(GetCloudProviderResultOutput)
+	return ctx.InvokeOutput("venafi:index/getCloudProvider:getCloudProvider", args, LookupCloudProviderResultOutput{}, options).(LookupCloudProviderResultOutput)
 }
 
 // A collection of arguments for invoking getCloudProvider.
-type GetCloudProviderOutputArgs struct {
+type LookupCloudProviderOutputArgs struct {
 	// Name of the Cloud Provider to look up.
 	Name pulumi.StringInput `pulumi:"name"`
 }
 
-func (GetCloudProviderOutputArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetCloudProviderArgs)(nil)).Elem()
+func (LookupCloudProviderOutputArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*LookupCloudProviderArgs)(nil)).Elem()
 }
 
 // A collection of values returned by getCloudProvider.
-type GetCloudProviderResultOutput struct{ *pulumi.OutputState }
+type LookupCloudProviderResultOutput struct{ *pulumi.OutputState }
 
-func (GetCloudProviderResultOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetCloudProviderResult)(nil)).Elem()
+func (LookupCloudProviderResultOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*LookupCloudProviderResult)(nil)).Elem()
 }
 
-func (o GetCloudProviderResultOutput) ToGetCloudProviderResultOutput() GetCloudProviderResultOutput {
+func (o LookupCloudProviderResultOutput) ToLookupCloudProviderResultOutput() LookupCloudProviderResultOutput {
 	return o
 }
 
-func (o GetCloudProviderResultOutput) ToGetCloudProviderResultOutputWithContext(ctx context.Context) GetCloudProviderResultOutput {
+func (o LookupCloudProviderResultOutput) ToLookupCloudProviderResultOutputWithContext(ctx context.Context) LookupCloudProviderResultOutput {
 	return o
 }
 
 // The provider-assigned unique ID for this managed resource.
-func (o GetCloudProviderResultOutput) Id() pulumi.StringOutput {
-	return o.ApplyT(func(v GetCloudProviderResult) string { return v.Id }).(pulumi.StringOutput)
+func (o LookupCloudProviderResultOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupCloudProviderResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
 // Number of Cloud Keystores configured with the Cloud Provider
-func (o GetCloudProviderResultOutput) KeystoresCount() pulumi.IntOutput {
-	return o.ApplyT(func(v GetCloudProviderResult) int { return v.KeystoresCount }).(pulumi.IntOutput)
+func (o LookupCloudProviderResultOutput) KeystoresCount() pulumi.IntOutput {
+	return o.ApplyT(func(v LookupCloudProviderResult) int { return v.KeystoresCount }).(pulumi.IntOutput)
 }
 
-func (o GetCloudProviderResultOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v GetCloudProviderResult) string { return v.Name }).(pulumi.StringOutput)
+func (o LookupCloudProviderResultOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupCloudProviderResult) string { return v.Name }).(pulumi.StringOutput)
 }
 
 // The status of the Cloud Provider. Either `VALIDATED` or `NOT_VALIDATED`.
-func (o GetCloudProviderResultOutput) Status() pulumi.StringOutput {
-	return o.ApplyT(func(v GetCloudProviderResult) string { return v.Status }).(pulumi.StringOutput)
+func (o LookupCloudProviderResultOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupCloudProviderResult) string { return v.Status }).(pulumi.StringOutput)
 }
 
 // The details of the Cloud Provider status. If the status is `VALIDATED`, this value will be empty.
-func (o GetCloudProviderResultOutput) StatusDetails() pulumi.StringOutput {
-	return o.ApplyT(func(v GetCloudProviderResult) string { return v.StatusDetails }).(pulumi.StringOutput)
+func (o LookupCloudProviderResultOutput) StatusDetails() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupCloudProviderResult) string { return v.StatusDetails }).(pulumi.StringOutput)
 }
 
 // The Cloud Provider type. Either `AWS`, `AZURE` or `GCP`
-func (o GetCloudProviderResultOutput) Type() pulumi.StringOutput {
-	return o.ApplyT(func(v GetCloudProviderResult) string { return v.Type }).(pulumi.StringOutput)
+func (o LookupCloudProviderResultOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupCloudProviderResult) string { return v.Type }).(pulumi.StringOutput)
 }
 
 func init() {
-	pulumi.RegisterOutputType(GetCloudProviderResultOutput{})
+	pulumi.RegisterOutputType(LookupCloudProviderResultOutput{})
 }
