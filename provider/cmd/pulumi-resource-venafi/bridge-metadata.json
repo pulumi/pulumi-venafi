@@ -24,8 +24,39 @@
                     }
                 }
             },
+            "venafi_cloud_keystore": {
+                "current": "venafi:index/cloudKeystore:CloudKeystore",
+                "fields": {
+                    "acm": {
+                        "maxItemsOne": true
+                    },
+                    "akv": {
+                        "maxItemsOne": true
+                    },
+                    "gcm": {
+                        "maxItemsOne": true
+                    }
+                }
+            },
             "venafi_cloud_keystore_installation": {
                 "current": "venafi:index/cloudKeystoreInstallation:CloudKeystoreInstallation"
+            },
+            "venafi_cloud_provider": {
+                "current": "venafi:index/cloudProvider:CloudProvider",
+                "fields": {
+                    "aws": {
+                        "maxItemsOne": true
+                    },
+                    "azure": {
+                        "maxItemsOne": true
+                    },
+                    "gcp": {
+                        "maxItemsOne": true
+                    }
+                }
+            },
+            "venafi_cloud_provider_validation": {
+                "current": "venafi:index/cloudProviderValidation:CloudProviderValidation"
             },
             "venafi_policy": {
                 "current": "venafi:index/policy:Policy"
