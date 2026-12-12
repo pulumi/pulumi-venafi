@@ -23,8 +23,14 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 	switch typ {
 	case "venafi:index/certificate:Certificate":
 		r = &Certificate{}
+	case "venafi:index/cloudKeystore:CloudKeystore":
+		r = &CloudKeystore{}
 	case "venafi:index/cloudKeystoreInstallation:CloudKeystoreInstallation":
 		r = &CloudKeystoreInstallation{}
+	case "venafi:index/cloudProvider:CloudProvider":
+		r = &CloudProvider{}
+	case "venafi:index/cloudProviderValidation:CloudProviderValidation":
+		r = &CloudProviderValidation{}
 	case "venafi:index/policy:Policy":
 		r = &Policy{}
 	case "venafi:index/sshCertificate:SshCertificate":
@@ -69,7 +75,22 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"venafi",
+		"index/cloudKeystore",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"venafi",
 		"index/cloudKeystoreInstallation",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"venafi",
+		"index/cloudProvider",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"venafi",
+		"index/cloudProviderValidation",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

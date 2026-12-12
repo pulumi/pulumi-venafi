@@ -7,13 +7,18 @@ from . import _utilities
 import typing
 # Export this package's modules as members:
 from .certificate import *
+from .cloud_keystore import *
 from .cloud_keystore_installation import *
+from .cloud_provider import *
+from .cloud_provider_validation import *
 from .get_cloud_keystore import *
 from .get_cloud_provider import *
 from .policy import *
 from .provider import *
 from .ssh_certificate import *
 from .ssh_config import *
+from ._inputs import *
+from . import outputs
 
 # Make subpackages available:
 if typing.TYPE_CHECKING:
@@ -35,10 +40,34 @@ _utilities.register(
  },
  {
   "pkg": "venafi",
+  "mod": "index/cloudKeystore",
+  "fqn": "pulumi_venafi",
+  "classes": {
+   "venafi:index/cloudKeystore:CloudKeystore": "CloudKeystore"
+  }
+ },
+ {
+  "pkg": "venafi",
   "mod": "index/cloudKeystoreInstallation",
   "fqn": "pulumi_venafi",
   "classes": {
    "venafi:index/cloudKeystoreInstallation:CloudKeystoreInstallation": "CloudKeystoreInstallation"
+  }
+ },
+ {
+  "pkg": "venafi",
+  "mod": "index/cloudProvider",
+  "fqn": "pulumi_venafi",
+  "classes": {
+   "venafi:index/cloudProvider:CloudProvider": "CloudProvider"
+  }
+ },
+ {
+  "pkg": "venafi",
+  "mod": "index/cloudProviderValidation",
+  "fqn": "pulumi_venafi",
+  "classes": {
+   "venafi:index/cloudProviderValidation:CloudProviderValidation": "CloudProviderValidation"
   }
  },
  {
